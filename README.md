@@ -69,17 +69,21 @@ bash, who, last, ss, date (available on Ubuntu).
 Searches /var/log/syslog for "failed" and "error" entries, checks disk usage (warns above 20%) and CPU usage (warns above 70%), and saves all results to monitor_report.txt.
 
 ### How to run
+```bash
 chmod +x monitor.sh
 sudo ./monitor.sh
 cat monitor_report.txt
+```
 
 ### Cron setup (optional)
+```bash
 crontab -e
 0 * * * * cd /home/USERNAME/project && sudo ./monitor.sh >> monitor_cron.log 2>&1
 (Runs every hour. Use absolute paths, and replace USERNAME and project with your own.)
+```
 
 ### Dependencies
-bash, grep, awk, sed, df, top (pre-installed on Ubuntu)
+`bash`, `grep`, `awk`, `sed`, `df`, `top` (pre-installed on Ubuntu)
 
 ### Sample output
 
