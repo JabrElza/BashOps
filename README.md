@@ -86,7 +86,7 @@ crontab -e
 
 ### Sample output
 
-**1. Normal run: disk 3% (below 20%, no disk warning), 23 failed/error entries**
+**1. Normal run: disk 3% (below 20%, no disk warning), 94 failed/error entries**
 ![disk_log](img/disk_log.png)
 
 **2. CPU warning under load**
