@@ -95,3 +95,89 @@ crontab -e
 
 **3. Disk warning (temporary copy, threshold 1%)**
 ![disk_warning](img/disk_warning.png)
+## backup.sh
+
+### Description
+This script backs up a folder into a compressed `.tar.gz` file with the date and time in the file name. The backup is saved in a target folder (default `~/backups`). Every time it runs, it also deletes backups that are older than 3 days.
+
+### How to run
+
+First, make the script executable:
+
+```bash
+chmod +x backup.sh
+```
+
+Run it with the folder to back up and, optionally, the folder to store the backup in:
+
+```bash
+./backup.sh ~/testdata ~/backups
+```
+
+Sample output:
+
+```
+Backup created: /home/elzaloi/backups/backup_2026-11-02_19-49-58.tar.gz
+```
+
+**1. Running the script**
+
+![backup_run](img/backup_run.png)
+
+To see what is inside a backup:
+
+```bash
+tar -tzf ~/backups/backup_*.tar.gz
+```
+
+**2. Backup contents**
+
+![backup_contents](img/backup_contents.png)
+
+### Deleting old backups
+
+The script deletes backups older than 3 days. To test it, I made a fake backup dated 5 days ago and ran the script again:
+
+```bash
+touch -d '5 days ago' ~/backups/backup_old.tar.gz
+./backup.sh ~/testdata ~/backups
+```
+
+Sample output:
+
+```
+Backup created: /home/elzaloi/backups/backup_2026-11-02_19-52-19.tar.gz
+Deleted old backup: /home/elzaloi/backups/backup_old.tar.gz
+```
+
+**3. Old backup deleted**
+
+![backup_cleanup](img/backup_cleanup.png)
+
+### Cron Job Setup
+
+I configured a cron job to run the backup every day at 2:00 AM.
+
+First, open the crontab editor:
+
+```bash
+crontab -e
+```
+
+```cron
+0 2 * * * /bin/bash /home/elzaloi/BashOps/backup.sh /home/elzaloi/testdata /home/elzaloi/backups
+```
+This means minute 0, hour 2, every day of the month, every month, every day of the week, so it runs once a day at 2:00 AM.
+
+To verify the cron job:
+
+```bash
+crontab -l
+```
+
+**4. Cron job verification**
+
+![backup_cron](img/backup_cron.png)
+
+### Dependencies
+bash, tar, date, find (available on Ubuntu), cron for scheduling.
