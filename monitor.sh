@@ -21,6 +21,7 @@ fi
 
 # CPU usage
 CPU=$(top -bn1 | grep "Cpu(s)" | sed "s/,/ /g" | awk '{for(i=1;i<=NF;i++) if($i=="id") print int(100-$(i-1))}')
+CPU=${CPU:-0}
 if [ "$CPU" -gt 70 ]; then
     echo "WARNING: CPU usage is ${CPU}%" >> "$REPORT"
 fi

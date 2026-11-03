@@ -70,14 +70,14 @@ Searches /var/log/syslog for "failed" and "error" entries, checks disk usage (wa
 ### How to run
 ```bash
 chmod +x monitor.sh
-sudo ./monitor.sh
+./monitor.sh
 cat monitor_report.txt
 ```
 
 ### Cron setup (optional)
 ```bash
 crontab -e
-0 * * * * cd /home/USERNAME/project && sudo ./monitor.sh >> monitor_cron.log 2>&1
+0 * * * * cd /home/USERNAME/project && ./monitor.sh >> monitor_cron.log 2>&1
 (Runs every hour. Use absolute paths, and replace USERNAME and project with your own.)
 ```
 
