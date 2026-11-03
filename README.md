@@ -17,9 +17,9 @@ chmod +x system_audit.sh
 Run the script in Ubuntu using Multipass:
 
 ```bash
-multipass exec -n cse-411 -- sudo -u teammate bash /home/teammate/BashOps/system_audit.sh
+./system_audit.sh
 ```
-
+I tested this script inside an Ubuntu VM using Multipass on my Mac. The screenshots below show how I ran and tested it.
 **1. Running the script**
 
 ![audit_run](img/audit_run.png)
@@ -29,7 +29,7 @@ multipass exec -n cse-411 -- sudo -u teammate bash /home/teammate/BashOps/system
 To view the report:
 
 ```bash
-multipass exec -n cse-411 -- sudo -u teammate cat /home/teammate/security_report.txt
+cat ~/security_report.txt
 ```
 The report displays logged-in users, the last 10 login records, and listening network ports.
 
@@ -44,17 +44,17 @@ I configured a cron job to automatically run the security audit every hour.
 First, open the crontab editor:
 
 ```bash
-multipass exec -n cse-411 -- sudo -u teammate crontab -e
+crontab -e
 ```
 
 ```cron
-0 * * * * /bin/bash /home/teammate/BashOps/system_audit.sh
+0 * * * * /bin/bash /home/USERNAME/BashOps/system_audit.sh
 ```
 This schedules the script to run at the beginning of every hour.
 
 To verify the cron job:
 ```bash
-multipass exec -n cse-411 -- sudo -u teammate crontab -l
+crontab -l
 ```
 **3. Cron job verification**
 
