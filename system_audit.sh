@@ -4,7 +4,7 @@
 REPORT="$HOME/security_report.txt"
 echo "Security Audit: $(date)" > "$REPORT"
 
-# Check logged-in users
+# Check logged in users
 echo "Logged-in Users:" >> "$REPORT"
 who >> "$REPORT"
 
@@ -14,5 +14,8 @@ last -n 10 >> "$REPORT"
 
 # Check listening ports
 echo "Listening Ports:" >> "$REPORT"
-ss -tuln >> "$REPORT"
-echo "Audit completed. Report saved to $REPORT"
+if command -v ss > /dev/null 2>&1; then
+    ss -tuln >> "$REPORT"
+else
+    echo "ss command not found" >> "$REPORT"
+fi
